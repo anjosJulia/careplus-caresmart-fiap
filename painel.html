@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel da Clínica – CareSmart</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='28'>🏥</text></svg>" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<div class="app-layout">
+
+  
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">Care<span>Smart</span></div>
+      <div class="sidebar-subtitle">Painel Administrativo</div>
+    </div>
+
+    <div class="sidebar-user">
+      <div class="user-avatar" style="background:linear-gradient(135deg,#005EB8,#00A878);">CP</div>
+      <div class="user-info">
+        <div class="user-name">Care Plus</div>
+        <div class="user-role">Gestor · Itaim Bibi</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Painel</div>
+      <a href="painel.html" class="sidebar-link active">
+        <span class="nav-icon">📊</span><span>Visão Geral</span>
+      </a>
+      <a href="#" class="sidebar-link" onclick="mostrarToast('🚧 Em desenvolvimento','default')">
+        <span class="nav-icon">📅</span><span>Agenda Completa</span>
+      </a>
+      <a href="#" class="sidebar-link" onclick="mostrarToast('🚧 Em desenvolvimento','default')">
+        <span class="nav-icon">⚠️</span><span>Alertas de Risco</span>
+      </a>
+      <a href="#" class="sidebar-link" onclick="mostrarToast('🚧 Em desenvolvimento','default')">
+        <span class="nav-icon">📈</span><span>Relatórios</span>
+      </a>
+      <div class="nav-section-label">Configurações</div>
+      <a href="#" class="sidebar-link" onclick="mostrarToast('🚧 Em desenvolvimento','default')">
+        <span class="nav-icon">👥</span><span>Pacientes</span>
+      </a>
+      <a href="#" class="sidebar-link" onclick="mostrarToast('🚧 Em desenvolvimento','default')">
+        <span class="nav-icon">🩺</span><span>Médicos</span>
+      </a>
+      <a href="#" class="sidebar-link" onclick="mostrarToast('🚧 Em desenvolvimento','default')">
+        <span class="nav-icon">⚙️</span><span>Configurações</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <a href="index.html" class="btn-cs-outline w-100 text-center" style="display:block; text-decoration:none; font-size:.8rem;">
+        ← Sair
+      </a>
+    </div>
+  </aside>
+
+  
+  <div class="main-content">
+    <div class="topbar">
+      <div>
+        <div class="topbar-title">📊 Painel da Clínica</div>
+        <div style="font-size:.78rem; color:var(--text-muted);" id="topbar-info">Carregando...</div>
+      </div>
+      <div class="topbar-right">
+        <div style="font-size:.82rem; color:var(--text-muted);" id="topbar-hora"></div>
+        <button class="btn-cs-primary" onclick="simularAtualizacao()" style="font-size:.82rem; padding:8px 14px;">
+          🔄 Atualizar
+        </button>
+      </div>
+    </div>
+
+    <div class="page-content">
+
+      
+      <div class="alert-banner alert-danger mb-4 fade-up" id="alerta-risco">
+        <span>⚠️</span>
+        <span><strong id="count-risco">5</strong> pacientes com alto risco de no-show hoje. <a href="#secao-risco" style="color:inherit; text-decoration:underline;">Ver lista abaixo →</a></span>
+      </div>
+
+      
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-lg-3">
+          <div class="metric-card fade-up">
+            <div class="metric-number text-primary-cs" id="taxa-hoje">92%</div>
+            <div class="metric-label">Taxa de Comparecimento Hoje</div>
+            <div class="metric-trend trend-up" id="trend-hoje">↑ +2% vs. ontem</div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="metric-card fade-up" style="animation-delay:.05s;">
+            <div class="metric-number text-secondary-cs" id="presentes-hoje"></div>
+            <div class="metric-label">Presentes / Agendados Hoje</div>
+            <div class="metric-trend trend-up">✅ Em andamento</div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="metric-card fade-up" style="animation-delay:.1s;">
+            <div class="metric-number" style="color:var(--danger);" id="noshows-hoje">4</div>
+            <div class="metric-label">No-Shows Hoje</div>
+            <div class="metric-trend trend-down" id="trend-noshows">↓ -1 vs. ontem</div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="metric-card fade-up" style="animation-delay:.15s;">
+            <div class="metric-number text-primary-cs" id="taxa-semanal">90%</div>
+            <div class="metric-label">Taxa Semanal</div>
+            <div class="metric-trend trend-up">↑ +1% vs. semana passada</div>
+          </div>
+        </div>
+      </div>
+
+      
+      <div class="row g-4 mb-4">
+
+        
+        <div class="col-lg-7">
+          <div class="card-cs h-100 fade-up" style="animation-delay:.1s;">
+            <div class="card-cs-header">
+              <div>
+                <h2 class="card-cs-title">📈 Comparecimento Semanal</h2>
+                <p class="card-cs-subtitle">Taxa de comparecimento por dia da semana</p>
+              </div>
+            </div>
+
+            <div class="bar-chart" id="grafico-semanal"></div>
+
+            <div class="d-flex flex-wrap gap-3 mt-3 pt-3" style="border-top:1px solid var(--border);">
+              <div style="display:flex; align-items:center; gap:6px; font-size:.78rem; color:var(--text-muted);">
+                <div style="width:12px; height:12px; background:var(--primary); border-radius:2px;"></div> Alta (≥90%)
+              </div>
+              <div style="display:flex; align-items:center; gap:6px; font-size:.78rem; color:var(--text-muted);">
+                <div style="width:12px; height:12px; background:var(--warning); border-radius:2px;"></div> Média (75–89%)
+              </div>
+              <div style="display:flex; align-items:center; gap:6px; font-size:.78rem; color:var(--text-muted);">
+                <div style="width:12px; height:12px; background:var(--danger); border-radius:2px;"></div> Baixa (&lt;75%)
+              </div>
+            </div>
+          </div>
+        </div>
+
+        
+        <div class="col-lg-5">
+          <div class="card-cs h-100 fade-up" style="animation-delay:.15s;">
+            <div class="card-cs-header">
+              <h2 class="card-cs-title">🎯 Distribuição de Hoje</h2>
+            </div>
+            <div id="distribuicao-container"></div>
+          </div>
+        </div>
+      </div>
+
+      
+      <div class="row g-4">
+
+        
+        <div class="col-lg-5" id="secao-risco">
+          <div class="card-cs h-100 fade-up" style="animation-delay:.2s;">
+            <div class="card-cs-header">
+              <div>
+                <h2 class="card-cs-title">⚠️ Alto Risco de No-Show</h2>
+                <p class="card-cs-subtitle">Pacientes que necessitam de atenção hoje</p>
+              </div>
+            </div>
+            <div id="lista-risco"></div>
+          </div>
+        </div>
+
+        
+        <div class="col-lg-7">
+          <div class="card-cs h-100 fade-up" style="animation-delay:.25s;">
+            <div class="card-cs-header">
+              <div>
+                <h2 class="card-cs-title">📋 Agenda de Hoje</h2>
+                <p class="card-cs-subtitle">Todos os atendimentos do dia</p>
+              </div>
+            </div>
+            <div style="overflow-x:auto;">
+              <table style="width:100%; border-collapse:collapse; font-size:.875rem;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--border);">
+                    <th style="padding:8px 12px; text-align:left; color:var(--text-muted); font-weight:600; font-size:.75rem; text-transform:uppercase; letter-spacing:.5px;">Horário</th>
+                    <th style="padding:8px 12px; text-align:left; color:var(--text-muted); font-weight:600; font-size:.75rem; text-transform:uppercase; letter-spacing:.5px;">Paciente</th>
+                    <th style="padding:8px 12px; text-align:left; color:var(--text-muted); font-weight:600; font-size:.75rem; text-transform:uppercase; letter-spacing:.5px;">Médico</th>
+                    <th style="padding:8px 12px; text-align:left; color:var(--text-muted); font-weight:600; font-size:.75rem; text-transform:uppercase; letter-spacing:.5px;">Status</th>
+                    <th style="padding:8px 12px; text-align:left; color:var(--text-muted); font-weight:600; font-size:.75rem; text-transform:uppercase; letter-spacing:.5px;">Ação</th>
+                  </tr>
+                </thead>
+                <tbody id="tabela-agenda"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container-cs" id="toast-container"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/painel.js"></script>
+</body>
+</html>

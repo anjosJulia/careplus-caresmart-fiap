@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Consultas – CareSmart</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='28'>💙</text></svg>" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<div class="app-layout">
+
+  
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">Care<span>Smart</span></div>
+      <div class="sidebar-subtitle">Care Plus · FIAP 2026</div>
+    </div>
+    <div class="sidebar-user">
+      <div class="user-avatar">AS</div>
+      <div class="user-info">
+        <div class="user-name">Júlia dos Anjos</div>
+        <div class="user-role">Paciente · Nível Ouro</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Principal</div>
+      <a href="dashboard.html" class="sidebar-link">
+        <span class="nav-icon">🏠</span><span>Dashboard</span>
+      </a>
+      <a href="consultas.html" class="sidebar-link active">
+        <span class="nav-icon">📅</span><span>Consultas</span>
+      </a>
+      <a href="recompensas.html" class="sidebar-link">
+        <span class="nav-icon">🏆</span><span>Recompensas</span>
+      </a>
+      <div class="nav-section-label">Conta</div>
+      <a href="#" class="sidebar-link" onclick="mostrarToast('🚧 Em desenvolvimento','default')">
+        <span class="nav-icon">👤</span><span>Meu Perfil</span>
+      </a>
+      <a href="#" class="sidebar-link" onclick="mostrarToast('🚧 Em desenvolvimento','default')">
+        <span class="nav-icon">🔔</span><span>Notificações</span>
+      </a>
+      <a href="#" class="sidebar-link" onclick="mostrarToast('🚧 Em desenvolvimento','default')">
+        <span class="nav-icon">⚙️</span><span>Configurações</span>
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="index.html" class="btn-cs-outline w-100 text-center" style="display:block; text-decoration:none; font-size:.8rem;">
+        ← Sair
+      </a>
+    </div>
+  </aside>
+
+  
+  <div class="main-content">
+    <div class="topbar">
+      <div>
+        <div class="topbar-title">📅 Minhas Consultas</div>
+        <div style="font-size:.78rem; color:var(--text-muted);">Gerencie seus agendamentos</div>
+      </div>
+      <div class="topbar-right">
+        <div class="points-badge">⭐ 850 pts</div>
+        <button class="btn-cs-primary" onclick="abrirNovaConsulta()" style="font-size:.85rem; padding:8px 16px;">
+          + Nova Consulta
+        </button>
+      </div>
+    </div>
+
+    <div class="page-content">
+
+      
+      <div class="tabs-cs" id="tabs">
+        <button class="tab-cs active" onclick="filtrarTab('proximas', this)">📅 Próximas</button>
+        <button class="tab-cs" onclick="filtrarTab('historico', this)">🕓 Histórico</button>
+        <button class="tab-cs" onclick="filtrarTab('todas', this)">📋 Todas</button>
+      </div>
+
+      
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <span style="font-size:.875rem; color:var(--text-muted);" id="contador-label">
+          Carregando...
+        </span>
+        <div class="d-flex gap-2">
+          <select class="form-control" id="filtro-especialidade" style="font-size:.82rem; padding:6px 10px; width:auto;"
+            onchange="aplicarFiltros()">
+            <option value="">Todas as especialidades</option>
+          </select>
+        </div>
+      </div>
+
+      
+      <div id="lista-consultas"></div>
+
+    </div>
+  </div>
+</div>
+
+<div class="modal fade modal-cs" id="modalDetalhes" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">📋 Detalhes da Consulta</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="modal-detalhes-body">
+      </div>
+      <div class="modal-footer" id="modal-detalhes-footer">
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade modal-cs" id="modalReagendamento" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">📅 Reagendar Consulta</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div id="reagend-info" class="alert-banner alert-info mb-3"></div>
+        <div class="mb-3">
+          <label class="form-label">Nova data</label>
+          <input type="date" class="form-control" id="nova-data" />
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Novo horário</label>
+          <select class="form-control" id="novo-horario">
+            <option>08:00</option><option>08:30</option><option>09:00</option>
+            <option>09:30</option><option>10:00</option><option>10:30</option>
+            <option>11:00</option><option>14:00</option><option>14:30</option>
+            <option>15:00</option><option>15:30</option><option>16:00</option>
+          </select>
+        </div>
+        <div class="alert-banner alert-warning">
+          <span>⚠️</span> Reagendamentos com menos de 24h podem gerar desconto de pontos.
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cs-outline" data-bs-dismiss="modal">Cancelar</button>
+        <button class="btn-cs-primary" onclick="confirmarReagendamento()">Confirmar Reagendamento</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade modal-cs" id="modalCancelamento" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">❌ Cancelar Consulta</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div id="cancel-info" class="alert-banner alert-danger mb-3"></div>
+        <div class="mb-3">
+          <label class="form-label">Motivo do cancelamento</label>
+          <select class="form-control" id="motivo-cancelamento">
+            <option value="">Selecione um motivo</option>
+            <option>Compromisso de trabalho</option>
+            <option>Problemas de saúde</option>
+            <option>Trânsito / transporte</option>
+            <option>Condições climáticas</option>
+            <option>Necessidade de reagendamento</option>
+            <option>Outro</option>
+          </select>
+        </div>
+        <div class="alert-banner alert-warning">
+          <span>💡</span> Cancele com <strong>mais de 48h de antecedência</strong> para ganhar pontos de cancelamento responsável!
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cs-outline" data-bs-dismiss="modal">Voltar</button>
+        <button class="btn-cs-danger" onclick="confirmarCancelamento()">Confirmar Cancelamento</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade modal-cs" id="modalNovaConsulta" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">➕ Agendar Nova Consulta</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="mb-3">
+          <label class="form-label">Especialidade</label>
+          <select class="form-control" id="nova-especialidade">
+            <option>Cardiologia</option><option>Clínica Geral</option>
+            <option>Dermatologia</option><option>Ortopedia</option>
+            <option>Oftalmologia</option><option>Psicologia</option>
+            <option>Nutrição</option><option>Ginecologia</option>
+            <option>Urologia</option><option>Neurologia</option>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Unidade</label>
+          <select class="form-control" id="nova-unidade">
+            <option>Care Plus – Itaim Bibi</option>
+            <option>Care Plus – Vila Olímpia</option>
+            <option>Care Plus – Faria Lima</option>
+          </select>
+        </div>
+        <div class="row g-3">
+          <div class="col-7">
+            <label class="form-label">Data preferida</label>
+            <input type="date" class="form-control" id="nova-data-pref" />
+          </div>
+          <div class="col-5">
+            <label class="form-label">Período</label>
+            <select class="form-control" id="nova-periodo">
+              <option>Manhã</option><option>Tarde</option>
+            </select>
+          </div>
+        </div>
+        <div class="mt-3">
+          <label class="form-label">Tipo de atendimento</label>
+          <div class="d-flex gap-3">
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="tipo-atend" id="tipo-presencial" value="Presencial" checked />
+              <label class="form-check-label" for="tipo-presencial">🏥 Presencial</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="tipo-atend" id="tipo-tele" value="Teleconsulta" />
+              <label class="form-check-label" for="tipo-tele">💻 Teleconsulta</label>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cs-outline" data-bs-dismiss="modal">Cancelar</button>
+        <button class="btn-cs-primary" onclick="salvarNovaConsulta()">Solicitar Agendamento</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container-cs" id="toast-container"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/consultas.js"></script>
+</body>
+</html>

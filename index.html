@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareSmart – Care Plus</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='28'>💙</text></svg>" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<div class="login-wrapper">
+
+  
+  <div class="login-brand">
+    <div class="brand-logo"><span class="logo-text">Care<span>Smart</span></span></div>
+    <p class="brand-tagline">Inteligência e engajamento para o cuidado com sua saúde</p>
+
+    <div class="brand-stats">
+      <div class="stat">
+        <strong>600k+</strong>
+        <span>Beneficiários</span>
+      </div>
+      <div class="stat">
+        <strong>30+</strong>
+        <span>Anos de cuidado</span>
+      </div>
+      <div class="stat">
+        <strong>8</strong>
+        <span>Clínicas</span>
+      </div>
+    </div>
+
+    <div class="mt-5 d-flex flex-column gap-3 w-100" style="max-width:320px; position:relative; z-index:1;">
+      <div class="d-flex align-items-start gap-3">
+        <span style="font-size:1.5rem; flex-shrink:0;">🔔</span>
+        <div>
+          <div style="font-weight:700; font-size:.9rem;">Lembretes Inteligentes</div>
+          <div style="font-size:.8rem; opacity:.75;">Alertas via WhatsApp, SMS e push antes da consulta</div>
+        </div>
+      </div>
+      <div class="d-flex align-items-start gap-3">
+        <span style="font-size:1.5rem; flex-shrink:0;">🏆</span>
+        <div>
+          <div style="font-weight:700; font-size:.9rem;">Gamificação & Recompensas</div>
+          <div style="font-size:.8rem; opacity:.75;">Pontos, badges e benefícios reais por comparecer</div>
+        </div>
+      </div>
+      <div class="d-flex align-items-start gap-3">
+        <span style="font-size:1.5rem; flex-shrink:0;">🗺️</span>
+        <div>
+          <div style="font-weight:700; font-size:.9rem;">Trânsito & Clima em Tempo Real</div>
+          <div style="font-size:.8rem; opacity:.75;">Planejamento inteligente para o seu deslocamento</div>
+        </div>
+      </div>
+    </div>
+
+    
+    <div style="position:relative; z-index:1; margin-top:auto; padding-top:40px; opacity:.6; font-size:.78rem; letter-spacing:.5px;">
+      CARE PLUS · Part of Bupa
+    </div>
+  </div>
+
+  
+  <div class="login-form-area">
+    <div class="login-form-inner">
+
+      <h2>Bem-vindo(a)! 👋</h2>
+      <p class="subtitle">Acesse sua conta para gerenciar suas consultas</p>
+
+      
+      <div class="login-tabs mb-4">
+        <button class="login-tab active" id="tab-paciente" onclick="switchTab('paciente')">
+          🧑‍⚕️ Paciente
+        </button>
+        <button class="login-tab" id="tab-clinica" onclick="switchTab('clinica')">
+          🏥 Clínica
+        </button>
+      </div>
+
+      
+      <form id="login-form" onsubmit="handleLogin(event)">
+        <div class="mb-3">
+          <label class="form-label" for="email">E-mail</label>
+          <input
+            type="email"
+            class="form-control"
+            id="email"
+            placeholder="seu@email.com"
+            value="julia.anjos@email.com"
+            required
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="senha">Senha</label>
+          <div style="position:relative;">
+            <input
+              type="password"
+              class="form-control"
+              id="senha"
+              placeholder="••••••••"
+              value="123456"
+              required
+            />
+            <button
+              type="button"
+              onclick="toggleSenha()"
+              style="position:absolute; right:12px; top:50%; transform:translateY(-50%); background:none; border:none; cursor:pointer; font-size:.9rem; color:var(--text-muted);"
+              title="Mostrar / ocultar senha"
+            >👁️</button>
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <div class="form-check" style="margin:0;">
+            <input class="form-check-input" type="checkbox" id="lembrar" checked />
+            <label class="form-check-label" for="lembrar" style="font-size:.875rem; color:var(--text-muted);">
+              Lembrar de mim
+            </label>
+          </div>
+          <a href="#" style="font-size:.875rem; color:var(--primary); font-weight:600;">Esqueci a senha</a>
+        </div>
+
+        
+        <div id="login-error" class="alert-banner alert-danger mb-3" style="display:none;">
+          <span>❌</span> E-mail ou senha incorretos. Tente novamente.
+        </div>
+
+        <button type="submit" class="btn-primary-custom" id="btn-entrar">
+          Entrar
+        </button>
+
+        <div class="text-center mt-4" style="font-size:.82rem; color:var(--text-muted);">
+          <span>💡 Demo: use os dados pré-preenchidos para acessar</span>
+        </div>
+      </form>
+
+      <div class="mt-5 pt-4" style="border-top:1px solid var(--border);">
+        <p style="font-size:.78rem; color:var(--text-muted); text-align:center; margin:0;">
+          &copy; 2026 CareSmart · Care Plus (Part of Bupa) · Projeto FIAP
+        </p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  let tipoAcesso = 'paciente';
+
+  function switchTab(tipo) {
+    tipoAcesso = tipo;
+    document.querySelectorAll('.login-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('tab-' + tipo).classList.add('active');
+    document.getElementById('login-error').style.display = 'none';
+
+    if (tipo === 'clinica') {
+      document.getElementById('email').value = 'clinica@careplus.com.br';
+    } else {
+      document.getElementById('email').value = 'julia.anjos@email.com';
+    }
+  }
+
+  function toggleSenha() {
+    const input = document.getElementById('senha');
+    input.type = input.type === 'password' ? 'text' : 'password';
+  }
+
+  function handleLogin(e) {
+    e.preventDefault();
+    const btn = document.getElementById('btn-entrar');
+    const error = document.getElementById('login-error');
+
+    btn.textContent = 'Entrando...';
+    btn.disabled = true;
+    error.style.display = 'none';
+
+    setTimeout(() => {
+      if (tipoAcesso === 'paciente') {
+        window.location.href = 'dashboard.html';
+      } else {
+        window.location.href = 'painel.html';
+      }
+    }, 900);
+  }
+</script>
+</body>
+</html>

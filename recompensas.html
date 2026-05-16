@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recompensas – CareSmart</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='28'>💙</text></svg>" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<div class="app-layout">
+
+  
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">Care<span>Smart</span></div>
+      <div class="sidebar-subtitle">Care Plus · FIAP 2026</div>
+    </div>
+    <div class="sidebar-user">
+      <div class="user-avatar">AS</div>
+      <div class="user-info">
+        <div class="user-name">Júlia dos Anjos</div>
+        <div class="user-role">Paciente · Nível Ouro</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Principal</div>
+      <a href="dashboard.html" class="sidebar-link">
+        <span class="nav-icon">🏠</span><span>Dashboard</span>
+      </a>
+      <a href="consultas.html" class="sidebar-link">
+        <span class="nav-icon">📅</span><span>Consultas</span>
+      </a>
+      <a href="recompensas.html" class="sidebar-link active">
+        <span class="nav-icon">🏆</span><span>Recompensas</span>
+      </a>
+      <div class="nav-section-label">Conta</div>
+      <a href="#" class="sidebar-link" onclick="mostrarToast('🚧 Em desenvolvimento','default')">
+        <span class="nav-icon">👤</span><span>Meu Perfil</span>
+      </a>
+      <a href="#" class="sidebar-link" onclick="mostrarToast('🚧 Em desenvolvimento','default')">
+        <span class="nav-icon">🔔</span><span>Notificações</span>
+      </a>
+      <a href="#" class="sidebar-link" onclick="mostrarToast('🚧 Em desenvolvimento','default')">
+        <span class="nav-icon">⚙️</span><span>Configurações</span>
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="index.html" class="btn-cs-outline w-100 text-center" style="display:block; text-decoration:none; font-size:.8rem;">
+        ← Sair
+      </a>
+    </div>
+  </aside>
+
+  
+  <div class="main-content">
+    <div class="topbar">
+      <div>
+        <div class="topbar-title">🏆 Recompensas & Conquistas</div>
+        <div style="font-size:.78rem; color:var(--text-muted);">Acumule pontos e resgate benefícios</div>
+      </div>
+      <div class="topbar-right">
+        <div class="points-badge">⭐ <span id="topbar-pontos">850</span> pts</div>
+        <div class="streak-badge">🔥 <span id="topbar-streak">5</span> streak</div>
+      </div>
+    </div>
+
+    <div class="page-content">
+
+      
+      <div class="row g-4 mb-4">
+        <div class="col-lg-4">
+          
+          <div class="hero-card h-100" style="background:linear-gradient(135deg,#1A2332 0%,#2D3F55 100%);">
+            <div style="position:relative; z-index:1;">
+              <div style="font-size:.72rem; opacity:.65; text-transform:uppercase; letter-spacing:.5px; margin-bottom:8px;">Seus Pontos</div>
+              <div class="hero-points-number" id="pontos-big">850</div>
+              <div class="hero-points-label">pontos acumulados</div>
+
+              <div class="d-flex gap-2 mt-3 flex-wrap">
+                <div class="nivel-badge" id="nivel-badge">🥇 Nível Ouro</div>
+                <div class="streak-badge">🔥 <span id="streak-big">5</span> seguidas</div>
+              </div>
+
+              
+              <div class="mt-4">
+                <div style="font-size:.75rem; opacity:.7; margin-bottom:12px; font-weight:600; letter-spacing:.3px;">PROGRESSÃO DE NÍVEIS</div>
+                <div id="niveis-container"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-8">
+          <div class="card-cs h-100">
+            <div class="card-cs-header">
+              <div>
+                <h2 class="card-cs-title">🎯 Metas em Andamento</h2>
+                <p class="card-cs-subtitle">Complete metas para ganhar mais pontos e conquistas</p>
+              </div>
+            </div>
+            <div id="metas-container"></div>
+          </div>
+        </div>
+      </div>
+
+      
+      <div class="card-cs mb-4 fade-up">
+        <div class="card-cs-header">
+          <div>
+            <h2 class="card-cs-title">🏅 Conquistas</h2>
+            <p class="card-cs-subtitle" id="conquistas-subtitulo">Carregando...</p>
+          </div>
+        </div>
+        <div class="achievement-grid" id="conquistas-grid"></div>
+      </div>
+
+      
+      <div class="card-cs fade-up" style="animation-delay:.1s;">
+        <div class="card-cs-header">
+          <div>
+            <h2 class="card-cs-title">🎁 Resgatar Recompensas</h2>
+            <p class="card-cs-subtitle">Use seus pontos para resgatar benefícios exclusivos</p>
+          </div>
+          <div class="d-flex gap-2">
+            <select class="form-control" id="filtro-categoria" style="font-size:.82rem; padding:6px 10px;" onchange="filtrarRecompensas()">
+              <option value="">Todas as categorias</option>
+              <option>Desconto</option>
+              <option>Saúde</option>
+              <option>Entretenimento</option>
+              <option>Presente</option>
+              <option>Benefício</option>
+            </select>
+          </div>
+        </div>
+        <div id="recompensas-container"></div>
+      </div>
+
+      
+      <div class="card-cs mt-4 fade-up" style="animation-delay:.15s;">
+        <div class="card-cs-header">
+          <h2 class="card-cs-title">📊 Como Ganhar Pontos</h2>
+        </div>
+        <div class="row g-3" id="como-ganhar"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="modal fade modal-cs" id="modalResgate" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">🎁 Confirmar Resgate</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="resgate-body"></div>
+      <div class="modal-footer">
+        <button class="btn-cs-outline" data-bs-dismiss="modal">Cancelar</button>
+        <button class="btn-cs-primary" id="btn-confirmar-resgate" onclick="confirmarResgate()">Confirmar Resgate</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container-cs" id="toast-container"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/recompensas.js"></script>
+</body>
+</html>
